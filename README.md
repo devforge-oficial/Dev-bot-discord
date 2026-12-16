@@ -1,1 +1,73 @@
-# Dev-bot-discord
+# DevForge Discord Bot v2
+
+Bot Discord para projetos de programação: GitHub OAuth, listar repositórios, ler arquivos, solicitar criação/edição de arquivos e repositórios, aprovação por administradores, DM e painel web administrativo.
+
+## O que está incluído
+- `/login`, `/perfil`, `/projetos`, `/ler-arquivo`, `/ajuda`
+- `/solicitar-arquivo`, `/solicitar-edicao`, `/solicitar-repositorio`
+- `/admin-pendentes`, `/admin-aprovar`, `/admin-recusar`
+- Links pessoais de login e avisos por DM.
+- Limites por usuário e por ação: 5 logins/hora, 30 listagens/hora, 10 pedidos de alteração/hora.
+- Token GitHub cifrado com AES-256-GCM no Supabase.
+- Aprovação administrativa antes de qualquer gravação no GitHub.
+- Painel `/painel`, autenticado pelo Discord OAuth e limitado aos IDs de `ADMIN_DISCORD_IDS`.
+- Só permite alterar repositórios pertencentes à conta GitHub conectada.
+- Endpoint `GET /health` para monitoramento.
+
+## Configuração necessária
+O `.env.example` já contém os valores não secretos informados:
+- Discord Client ID: `1578991652738179153`
+- Discord Public Key: `537de65b…94f8fe` (reservada para validação de interações HTTP; este projeto usa gateway do Discord).
+- Supabase URL: `https://rwwbyewudrivesmpcqbf.supabase.co`
+
+### Token do bot
+O token **não fica neste repositório**. Ele é lido de `DISCORD_BOT_TOKEN` no ambiente onde o bot roda (`.env` local, painel do host ou secret do GitHub Actions).
+
+Isso é intencional: o repositório é público e o Discord revoga automaticamente qualquer token encontrado em repositório público. Qualquer token que já tenha sido commitado, enviado por chat ou colado em um ZIP deve ser considerado comprometido — gere outro em **Developer Portal → Bot → Reset Token** e use o novo apenas no ambiente de execução.
+
+### 1. Supabase
+No SQL Editor, execute `supabase/schema.sql`. Em Project Settings > API, copie a `service_role` key para `SUPABASE_SERVICE_ROLE_KEY`. Ela só pode ficar no servidor.
+
+### 2. Discord
+No Developer Portal:
+1. Gere (ou confirme) o token do bot e preencha `DISCORD_BOT_TOKEN` apenas no ambiente de execução.
+2. Confirme que o Client ID é o da aplicação indicada.
+3. Convide o bot com `bot` e `applications.commands`.
+4. Para o painel, crie OAuth2 redirect: `https://SEU_DOMINIO/painel/callback`; preencha `DISCORD_CLIENT_SECRET`.
+
+### 3. GitHub OAuth
+Crie uma OAuth App no GitHub. Callback: `https://SEU_DOMINIO/auth/github/callback`. Preencha `GITHUB_CLIENT_ID` e `GITHUB_CLIENT_SECRET`. O escopo `repo` permite acesso aos repositórios privados autorizados pelo usuário; explique isso aos usuários antes do login.
+
+### 4. Chaves e servidor
+```bash
+cp .env.example .env
+openssl rand -hex 32   # TOKEN_ENCRYPTION_KEY
+```
+Gere também um `SESSION_SECRET` longo e aleatório. Preencha `BASE_URL` com domínio HTTPS público, `GITHUB_CALLBACK_URL` e demais segredos. Defina `ADMIN_DISCORD_IDS` com IDs Discord dos administradores (não há administrador presumido).
+```bash
+npm install
+npm start
+```
+Use Node.js 20+. O serviço precisa ficar online e acessível pela internet para OAuth. Não exponha `.env` e não o envie para o GitHub (ele já está no `.gitignore`).
+
+Se o token estiver inválido, o processo continua de pé e o erro aparece no log — o painel HTTP segue acessível para diagnóstico.
+
+## Fluxo de alteração
+1. Usuário conecta o próprio GitHub com `/login`.
+2. Usuário solicita a ação pelo comando `/solicitar-*`.
+3. Administrador autorizado consulta `/admin-pendentes`.
+4. Admin aprova com `/admin-aprovar id` ou recusa com `/admin-recusar id`.
+5. O bot executa a ação e envia o link por DM ao solicitante.
+
+O bot nunca executa uma alteração apenas porque alguém digitou o comando de solicitação.
+
+## Painel
+Abra `https://SEU_DOMINIO/painel` e entre com uma conta Discord que esteja em `ADMIN_DISCORD_IDS`. O painel expõe um resumo JSON de usuários, pedidos e atividades.
+
+## Limitações e recomendações antes de produção
+- O painel é um painel administrativo inicial, não um editor visual completo.
+- O conteúdo de arquivo é enviado como opção de comando; para arquivos grandes, implemente upload de anexo.
+- O OAuth GitHub usa o escopo `repo`, que é amplo. Para produção com menor privilégio, migre para GitHub App com permissões por repositório.
+- Adicione política de privacidade, fluxo de desconexão/exclusão de dados e testes automatizados antes de abrir a usuários externos.
+- Configure backup e retenção para logs; nunca registre tokens.
+- A `service_role` ignora RLS e deve existir somente no backend.
