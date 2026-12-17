@@ -23,12 +23,25 @@ Implementado em Java 21 com Spring Boot (HTTP/painel) e JDA (gateway do Discord)
 Painéis como `devbot.apps.bot-hosting.cloud` iniciam o processo com
 `java -jar /home/container/${STARTUP_FILE}` e normalmente usam `STARTUP_FILE=app.jar`.
 Como o build já produz `target/app.jar`:
-1. Rode `mvn package`.
-2. Envie `target/app.jar` para a raiz do servidor do painel com o nome exatamente `app.jar`.
-3. Inicie/reinicie o servidor. Se o erro `Unable to access jarfile` continuar, confira se a
-   variável `STARTUP_FILE` do painel tem o mesmo nome do arquivo enviado.
-4. Preencha os segredos nas variáveis de ambiente do painel ou envie um arquivo `.env` para a raiz
-   do servidor — o app lê o `.env` do diretório de trabalho, e variáveis do painel têm prioridade.
+1. Gere o jar com `mvn package`, ou baixe o arquivo `app.jar` pronto em **Actions → Build app.jar →
+   artifact `app.jar`** (também é anexado nas releases com tag `v*`). O workflow
+   `.github/workflows/build-app-jar.yml` roda isso automaticamente.
+2. Envie o arquivo para a **raiz** do servidor do painel (o mesmo lugar do `server.properties`/`.env`),
+   com o nome exatamente `app.jar`. Não deixe dentro de `target/`.
+3. Inicie/reinicie o servidor.
+
+### Erro `Unable to access jarfile /home/container/app.jar`
+Esse erro vem do painel, não do bot: o arquivo que o comando de inicialização aponta não existe no
+servidor. Confira, nesta ordem:
+1. **O arquivo foi enviado?** O File Manager do painel precisa mostrar `app.jar` na raiz.
+2. **Nome diferente?** Se o arquivo enviado tem outro nome, ajuste a variável `STARTUP_FILE` na aba
+   **Startup** do painel para esse nome, ou renomeie o arquivo para `app.jar`.
+3. **Está em subpasta?** `target/app.jar` não serve; mova para a raiz.
+4. **Windows esconde extensões?** `app.jar.jar` acontece quando a extensão é adicionada duas vezes —
+   ative a exibição de extensões e confirme o nome real.
+
+Depois de o jar subir, preencha os segredos nas variáveis de ambiente do painel ou envie um `.env` para
+a raiz do servidor — o app lê o `.env` do diretório de trabalho, e variáveis do painel têm prioridade.
 
 ## Configuração necessária
 O `.env.example` já contém os valores não secretos informados:
