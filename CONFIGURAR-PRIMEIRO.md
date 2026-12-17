@@ -30,7 +30,17 @@ Ele não está no repositório e não deve ser commitado. Não cole tokens em ch
 3. Abra `.env` em um editor de texto e preencha os campos secretos diretamente no seu dispositivo/servidor.
 4. Não compartilhe o `.env`, não envie para GitHub e não publique capturas com os valores.
 5. Instale o JDK 21 e o Maven 3.9+, compile com `mvn package` e execute
-   `java -jar target/devforge-discord-bot-2.0.0.jar` em um ambiente que suporte Java 21.
+   `java -jar target/app.jar` em um ambiente que suporte Java 21 ou superior.
+
+## Hospedagem em painel (bot-hosting)
+O painel executa `java -jar /home/container/${STARTUP_FILE}`, com `STARTUP_FILE=app.jar`.
+O `mvn package` já gera `target/app.jar`, então basta:
+1. Rodar `mvn package`.
+2. Enviar o arquivo `target/app.jar` para a raiz do servidor no painel, com o nome exatamente `app.jar`.
+3. Reiniciar o servidor no painel.
+
+Se o painel estiver configurado com outro nome em `STARTUP_FILE`, use o mesmo nome do arquivo enviado.
+O jar é compilado para Java 21 e roda em Java 21 ou superior (inclusive Java 25).
 
 ## GitHub OAuth
 Crie uma OAuth App no GitHub e use como callback:

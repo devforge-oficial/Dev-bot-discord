@@ -17,7 +17,18 @@ Implementado em Java 21 com Spring Boot (HTTP/painel) e JDA (gateway do Discord)
 - Endpoint `GET /health` para monitoramento.
 
 ## Requisitos
-- Java 21 (JDK) e Maven 3.9+.
+- Java 21 (JDK) e Maven 3.9+. O jar compilado roda em Java 21 ou superior.
+
+## Hospedagem em painel (bot-hosting e similares)
+Painéis como `devbot.apps.bot-hosting.cloud` iniciam o processo com
+`java -jar /home/container/${STARTUP_FILE}` e normalmente usam `STARTUP_FILE=app.jar`.
+Como o build já produz `target/app.jar`:
+1. Rode `mvn package`.
+2. Envie `target/app.jar` para a raiz do servidor do painel com o nome exatamente `app.jar`.
+3. Inicie/reinicie o servidor. Se o erro `Unable to access jarfile` continuar, confira se a
+   variável `STARTUP_FILE` do painel tem o mesmo nome do arquivo enviado.
+4. Preencha os segredos nas variáveis de ambiente do painel ou envie um arquivo `.env` para a raiz
+   do servidor — o app lê o `.env` do diretório de trabalho, e variáveis do painel têm prioridade.
 
 ## Configuração necessária
 O `.env.example` já contém os valores não secretos informados:
@@ -53,8 +64,9 @@ openssl rand -hex 32   # TOKEN_ENCRYPTION_KEY
 Gere também um `SESSION_SECRET` longo e aleatório. Preencha `BASE_URL` com domínio HTTPS público, `GITHUB_CALLBACK_URL` e demais segredos. Defina `ADMIN_DISCORD_IDS` com IDs Discord dos administradores (não há administrador presumido).
 ```bash
 mvn package
-java -jar target/devforge-discord-bot-2.0.0.jar
+java -jar target/app.jar
 ```
+O `mvn package` gera `target/app.jar` (nome fixo, definido em `pom.xml`).
 O serviço precisa ficar online e acessível pela internet para OAuth. Não exponha `.env` e não o envie para o GitHub (ele já está no `.gitignore`).
 
 Se o token estiver inválido, o processo continua de pé e o erro aparece no log — o painel HTTP segue acessível para diagnóstico.

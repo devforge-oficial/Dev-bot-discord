@@ -40,6 +40,8 @@
   </dependencies>
 
   <build>
+    <!-- Nome fixo do artefato: painéis de hospedagem executam java -jar /home/container/app.jar -->
+    <finalName>app</finalName>
     <plugins>
       <plugin>
         <groupId>org.springframework.boot</groupId>
