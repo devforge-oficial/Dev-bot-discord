@@ -42,6 +42,11 @@ O `mvn package` já gera `target/app.jar`, então basta:
 Se o painel estiver configurado com outro nome em `STARTUP_FILE`, use o mesmo nome do arquivo enviado.
 O jar é compilado para Java 21 e roda em Java 21 ou superior (inclusive Java 25).
 
+Se o painel estiver no **egg Node.js** (`node index.js`, erro `Cannot find module '/home/container/index.js'`),
+o `index.js` da raiz do repositório inicia o bot: ele baixa um Java 21 para a pasta `.jre/` do servidor na
+primeira execução e roda o `app.jar`. Continua sendo necessário enviar o `app.jar` para a raiz.
+O ideal, quando o painel permitir, é usar o egg **Java 21** com `java -jar ${STARTUP_FILE}`.
+
 ## GitHub OAuth
 Crie uma OAuth App no GitHub e use como callback:
 `https://SEU-DOMINIO/auth/github/callback`

@@ -30,6 +30,18 @@ Como o build já produz `target/app.jar`:
    com o nome exatamente `app.jar`. Não deixe dentro de `target/`.
 3. Inicie/reinicie o servidor.
 
+### Erro `Cannot find module '/home/container/index.js'`
+Esse painel está com o **egg Node.js**, cuja inicialização é `node index.js` (e a imagem não tem Java).
+O projeto é Java, então a raiz do repositório traz um `index.js` inicializador que:
+1. usa o Java do sistema ou baixa um JRE 21 para a pasta `.jre/` do servidor na primeira execução
+   (só uma vez, precisa de internet);
+2. procura o `app.jar` na raiz do servidor (ou em `target/app.jar`);
+3. executa `java -jar app.jar` e repassa os logs e o encerramento do processo.
+
+Com esse arquivo no servidor, basta enviar o `app.jar` para a raiz e reiniciar. Se o painel permitir
+trocar o egg, o caminho mais leve é o **egg Java 21** com a inicialização `java -jar ${STARTUP_FILE}`
+e `STARTUP_FILE=app.jar`.
+
 ### Erro `Unable to access jarfile /home/container/app.jar`
 Esse erro vem do painel, não do bot: o arquivo que o comando de inicialização aponta não existe no
 servidor. Confira, nesta ordem:
