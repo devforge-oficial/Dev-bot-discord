@@ -1,7 +1,7 @@
 # DEVFORGE BOT — CONFIGURAÇÃO INICIAL
 
-Este projeto contém o código do bot Discord, integração GitHub OAuth, integração Supabase,
-pedidos de alteração com aprovação administrativa e painel web inicial.
+Este projeto contém o código do bot Discord em Java (Spring Boot + JDA), integração GitHub OAuth,
+integração Supabase, pedidos de alteração com aprovação administrativa e painel web inicial.
 
 ## Já preenchido
 - Discord Client ID: `1578991652738179153`
@@ -29,7 +29,8 @@ Ele não está no repositório e não deve ser commitado. Não cole tokens em ch
 2. Faça uma cópia de `.env.example` com o nome `.env`.
 3. Abra `.env` em um editor de texto e preencha os campos secretos diretamente no seu dispositivo/servidor.
 4. Não compartilhe o `.env`, não envie para GitHub e não publique capturas com os valores.
-5. Use Node.js 20 ou superior e execute `npm install` e `npm start` em um ambiente que suporte Node.js.
+5. Instale o JDK 21 e o Maven 3.9+, compile com `mvn package` e execute
+   `java -jar target/devforge-discord-bot-2.0.0.jar` em um ambiente que suporte Java 21.
 
 ## GitHub OAuth
 Crie uma OAuth App no GitHub e use como callback:
@@ -50,5 +51,5 @@ As tabelas estão com RLS habilitado. A chave `service_role` deve ficar exclusiv
 
 ## Limites desta versão
 - O painel é um painel administrativo inicial com resumo JSON, não um editor visual completo.
-- O projeto precisa ser hospedado em um ambiente com Node.js 20+ para ficar online continuamente.
+- O projeto precisa ser hospedado em um ambiente com Java 21 para ficar online continuamente.
 - Não inclua segredos em prints, mensagens, repositórios ou arquivos públicos.
