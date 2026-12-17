@@ -1,0 +1,20 @@
+server:
+  port: ${PORT:3000}
+  servlet:
+    session:
+      timeout: 8h
+      cookie:
+        name: devforge.sid
+        http-only: true
+        same-site: lax
+
+spring:
+  application:
+    name: devforge
+  main:
+    banner-mode: off
+
+logging:
+  level:
+    root: INFO
+    net.dv8tion: WARN

@@ -1,8 +1,8 @@
-DEVFORGE BOT
+DEVFORGE BOT (JAVA)
 
 1. Leia o arquivo CONFIGURAR-PRIMEIRO.md
 2. Copie .env.example para .env
 3. Preencha os segredos exclusivamente no ambiente de execução
-4. Execute: npm install && npm start (Node.js 20 ou superior)
+4. Execute: mvn package && java -jar target/app.jar (Java 21+)
 
 Não compartilhe tokens, chaves ou o arquivo .env.

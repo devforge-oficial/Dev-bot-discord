@@ -1,7 +1,7 @@
 # DEVFORGE BOT — CONFIGURAÇÃO INICIAL
 
-Este projeto contém o código do bot Discord, integração GitHub OAuth, integração Supabase,
-pedidos de alteração com aprovação administrativa e painel web inicial.
+Este projeto contém o código do bot Discord em Java (Spring Boot + JDA), integração GitHub OAuth,
+integração Supabase, pedidos de alteração com aprovação administrativa e painel web inicial.
 
 ## Já preenchido
 - Discord Client ID: `1578991652738179153`
@@ -29,7 +29,18 @@ Ele não está no repositório e não deve ser commitado. Não cole tokens em ch
 2. Faça uma cópia de `.env.example` com o nome `.env`.
 3. Abra `.env` em um editor de texto e preencha os campos secretos diretamente no seu dispositivo/servidor.
 4. Não compartilhe o `.env`, não envie para GitHub e não publique capturas com os valores.
-5. Use Node.js 20 ou superior e execute `npm install` e `npm start` em um ambiente que suporte Node.js.
+5. Instale o JDK 21 e o Maven 3.9+, compile com `mvn package` e execute
+   `java -jar target/app.jar` em um ambiente que suporte Java 21 ou superior.
+
+## Hospedagem em painel (bot-hosting)
+O painel executa `java -jar /home/container/${STARTUP_FILE}`, com `STARTUP_FILE=app.jar`.
+O `mvn package` já gera `target/app.jar`, então basta:
+1. Rodar `mvn package`.
+2. Enviar o arquivo `target/app.jar` para a raiz do servidor no painel, com o nome exatamente `app.jar`.
+3. Reiniciar o servidor no painel.
+
+Se o painel estiver configurado com outro nome em `STARTUP_FILE`, use o mesmo nome do arquivo enviado.
+O jar é compilado para Java 21 e roda em Java 21 ou superior (inclusive Java 25).
 
 ## GitHub OAuth
 Crie uma OAuth App no GitHub e use como callback:
@@ -50,5 +61,5 @@ As tabelas estão com RLS habilitado. A chave `service_role` deve ficar exclusiv
 
 ## Limites desta versão
 - O painel é um painel administrativo inicial com resumo JSON, não um editor visual completo.
-- O projeto precisa ser hospedado em um ambiente com Node.js 20+ para ficar online continuamente.
+- O projeto precisa ser hospedado em um ambiente com Java 21 para ficar online continuamente.
 - Não inclua segredos em prints, mensagens, repositórios ou arquivos públicos.
