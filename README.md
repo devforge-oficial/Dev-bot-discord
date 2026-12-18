@@ -94,7 +94,9 @@ mvn package
 java -jar target/app.jar
 ```
 O `mvn package` gera `target/app.jar` (nome fixo, definido em `pom.xml`).
-O serviço precisa ficar online e acessível pela internet para OAuth. Não exponha `.env` e não o envie para o GitHub (ele já está no `.gitignore`).
+O serviço precisa ficar online e acessível pela internet para OAuth. O `.env` da raiz do repositório
+traz apenas os valores públicos; os segredos vão na aba **Ambiente** do painel ou no `.env` do servidor —
+nunca commite os segredos.
 
 Se o token estiver inválido, o processo continua de pé e o erro aparece no log — o painel HTTP segue acessível para diagnóstico.
 

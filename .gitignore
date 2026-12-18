@@ -2,6 +2,7 @@ target/
 .jre/
 .env
 .env.*
+!.env
 !.env.example
 *.log
 .DS_Store
