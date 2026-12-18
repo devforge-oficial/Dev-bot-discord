@@ -26,6 +26,8 @@ Como o build já produz `target/app.jar`:
 1. Gere o jar com `mvn package`, ou baixe o arquivo `app.jar` pronto em **Actions → Build app.jar →
    artifact `app.jar`** (também é anexado nas releases com tag `v*`). O workflow
    `.github/workflows/build-app-jar.yml` roda isso automaticamente.
+   O jar compilado também fica versionado na **raiz deste repositório** (`app.jar`), para download
+   direto — regenere com `mvn package` sempre que o código mudar.
 2. Envie o arquivo para a **raiz** do servidor do painel (o mesmo lugar do `server.properties`/`.env`),
    com o nome exatamente `app.jar`. Não deixe dentro de `target/`.
 3. Inicie/reinicie o servidor.
